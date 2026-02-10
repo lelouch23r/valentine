@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person</title>
+    <style>
+        :root {
+            --pink: #ffdae0;
+            --dark-pink: #ff8da1;
+            --cream: #fff5f7;
+            --soft-white: #ffffffcc;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--pink);
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--cream);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: 1.5s ease-out;
+            text-align: center;
+        }
+
+        .floating {
+            position: absolute;
+            font-size: 2.5rem;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .card {
+            background: var(--soft-white);
+            backdrop-filter: blur(12px);
+            padding: 3rem;
+            border-radius: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 3px solid white;
+            z-index: 10;
+            max-width: 600px;
+            width: 90%;
+            animation: fadeIn 2s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1 { color: var(--dark-pink); font-size: 2.2rem; margin-bottom: 10px; }
+        p { color: #444; font-size: 1.1rem; line-height: 1.6; }
+
+        .btn-container {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        #yesBtn { background-color: var(--dark-pink); color: white; }
+        #yesBtn:hover { transform: scale(1.1); box-shadow: 0 5px 15px rgba(255, 141, 161, 0.4); }
+        
+        #noBtn { background-color: #eee; color: #888; transition: 0.1s; }
+
+        .final-msg {
+            font-style: italic;
+            color: #d63384;
+            font-size: 1.3rem !important;
+            margin-top: 20px;
+        }
+
+        #music-container { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <img src="https://i.pinimg.com/originals/11/4a/01/114a01c4e7826359e19614a9ca3b5a1f.png" width="150" alt="Hello Kitty">
+        <h2 style="color: var(--dark-pink);">Hi Jaanu...</h2>
+        <p>I made something special for you.</p>
+        <button onclick="startSurprise()" style="background: var(--dark-pink); color: white; margin-top: 20px;">Open My Heart 💖</button>
+    </div>
+
+    <div id="music-container">
+        <iframe id="youtube-player" width="0" height="0" src="https://www.youtube.com/embed/36yD8zxb6Ts?enablejsapi=1&loop=1&playlist=36yD8zxb6Ts" frameborder="0"></iframe>
+    </div>
+
+    <div class="card" id="mainCard">
+        <img src="https://i.pinimg.com/originals/f3/7a/a8/f37aa8304526f25492d2f4a47530662d.png" width="100" alt="Lily">
+        <h1>Will you be my Valentine?</h1>
+        <p>I've got the Snicker Brownies and Lilies ready, <br>all I need is you!</p>
+        
+        <div class="btn-container">
+            <button id="yesBtn" onclick="celebrate()">YES!</button>
+            <button id="noBtn" onmouseover="moveNo()">No</button>
+        </div>
+    </div>
+
+    <script>
+        function startSurprise() {
+            document.getElementById('overlay').style.opacity = '0';
+            setTimeout(() => document.getElementById('overlay').style.display = 'none', 1500);
+            const player = document.getElementById('youtube-player');
+            player.src += "&autoplay=1";
+            createFloatingItems();
+        }
+
+        function createFloatingItems() {
+            const icons = ['🌸', '🎀', '🍫', '🐱', '💖']; 
+            setInterval(() => {
+                const item = document.createElement('div');
+                item.className = 'floating';
+                item.innerText = icons[Math.floor(Math.random() * icons.length)];
+                item.style.left = Math.random() * 100 + 'vw';
+                item.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                document.body.appendChild(item);
+                setTimeout(() => item.remove(), 7000);
+            }, 500);
+        }
+
+        function moveNo() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 100);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            const card = document.getElementById('mainCard');
+            card.style.animation = 'fadeIn 1s';
+            card.innerHTML = `
+                <h1 style="font-size: 2.5rem;">YES! 💖</h1>
+                <p class="final-msg">"I love you so much, Jaanu! It has been almost two years of us dating, and these have truly been the best two years of my life. I hope we get to spend many, many more years together. You are the cutest and most hardworking girlfriend there is! 😘"</p>
+                <div style="margin: 20px 0;">
+                    <img src='https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJqZnl4bmZ6eXN6eXN6eXN6eXN6eXN6eXN6eXN6eXN6eXN6eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/vVzH2XY3m0E9S2zG0K/giphy.gif' width='150'>
+                </div>
+                <p><b>Your favorite Snicker Brownies and Lilies are officially booked!</b></p>
+                <p style="font-size: 0.8rem; color: #aaa;">// Compiled with love by Adit</p>
+            `;
+        }
+    </script>
+</body>
+</html>
